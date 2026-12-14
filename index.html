@@ -312,7 +312,9 @@
 
     .proj-media-wrap {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
       padding-top: 4px;
     }
 
@@ -326,6 +328,16 @@
       background: var(--placeholder);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .proj-media.circle {
+      border-radius: 50%;
+    }
+
+    .proj-media.circle-sm {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
     }
 
     .proj-media:hover {
@@ -601,9 +613,19 @@
         gap: 14px;
       }
 
+      .proj-media-wrap.dual {
+        flex-direction: row;
+        justify-content: center;
+      }
+
       .proj-media {
         width: 165px;
         height: 165px;
+      }
+
+      .proj-media.circle-sm {
+        width: 124px;
+        height: 124px;
       }
 
       .proj-desc {
@@ -701,6 +723,7 @@
       <h2 class="section-heading">News</h2>
       <ul class="news-list">
         <li><span class="news-date">[12/2026]</span> Built <a href="#projects">Yuyuan Idle <span translate="no">「喻园闲置」</span></a>, a zero-dependency full-stack campus second-hand WeChat Mini-Program for HUST during a hackathon.</li>
+        <li><span class="news-date">[07–08/2026]</span> Worked in Prof. Xiangrui Zeng's research group (MSE, HUST) on human-robot interaction and built a <a href="#realman-project">dual-MAX7219 LED expression display prototype</a> for a RealMan robot.</li>
         <li><span class="news-date">[07/2026]</span> Launched this personal homepage and continuously updating it 🎉</li>
         <li><span class="news-date">[12/2025]</span> Passed the major-transfer exam and joined the School of Mechanical Science and Engineering (Industrial Engineering), HUST.</li>
         <li><span class="news-date">[09/2025]</span> Admitted to the Robotics Engineering Innovation Experimental Class via the freshman selection exam (later chose to decline).</li>
@@ -716,7 +739,7 @@
       <div class="proj-item">
         <div class="proj-media-wrap">
           <img
-            class="proj-media"
+            class="proj-media circle"
             src="https://wsrv.nl/?url=zq-i.github.io/yuyuan-logo.jpg&w=500&q=92&output=webp"
             data-raw="yuyuan-logo.jpg"
             onerror="this.onerror=null;this.src='yuyuan-logo.jpg'"
@@ -743,6 +766,45 @@
             <li><strong>Instant Textbook Listing:</strong> ISBN-10/13 barcode scan auto-fills title, edition, cover, and reference price; batch mode lets graduates list multiple textbooks at once with duplicate detection.</li>
             <li><strong>Campus-Native Search:</strong> Multi-field weighted search covering 3,755-character Pinyin initials, campus abbreviations, course names, and 5 HUST residential zones.</li>
             <li><strong>Engineering &amp; QA:</strong> Includes a custom hot-reloading browser previewer, backend/data-layer unit checks, and headless Chrome end-to-end smoke tests across all 6 pages.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="proj-item" id="realman-project" style="margin-top:28px">
+        <div class="proj-media-wrap dual">
+          <img
+            class="proj-media circle-sm"
+            src="https://wsrv.nl/?url=zq-i.github.io/realman-robot.jpg&w=500&q=88&output=webp"
+            data-raw="realman-robot.jpg"
+            onerror="this.onerror=null;this.src='realman-robot.jpg'"
+            alt="RealMan Robot Mounted Display"
+          >
+          <img
+            class="proj-media circle-sm"
+            src="https://wsrv.nl/?url=zq-i.github.io/realman-mount.jpg&w=500&q=88&output=webp"
+            data-raw="realman-mount.jpg"
+            onerror="this.onerror=null;this.src='realman-mount.jpg'"
+            alt="Dual MAX7219 LED Matrices and 3D-Printed Bracket"
+          >
+        </div>
+        <div>
+          <a class="proj-title" href="javascript:void(0)" id="realman-title-btn">
+            Dynamic Facial Expression Display for RealMan Robot
+          </a>
+          <div class="proj-meta"><strong>ZiQi Zhang</strong> · Prof. Xiangrui Zeng's Research Group, MSE, HUST</div>
+          <div class="proj-meta">Human-Robot Interaction (HRI) Prototype · Jul–Aug 2026</div>
+          <div class="proj-links">
+            <a href="javascript:void(0)" id="realman-robot-btn">robot mounted</a> |
+            <a href="javascript:void(0)" id="realman-mount-btn">hardware &amp; mount</a> |
+            <a href="javascript:void(0)" id="realman-toggle-btn">details</a>
+          </div>
+          <p class="proj-desc">
+            <i>Built a dynamic dual-eye LED expression display prototype for a RealMan (<span translate="no">睿尔曼</span>) robot in Prof. Xiangrui Zeng's research group at HUST. Using an Arduino UNO and two MAX7219 8×8 LED matrix modules mounted with a custom 3D-printed curved bracket, the system renders simple pixel-style animated expressions as a lightweight visual feedback prototype for human-robot interaction.</i>
+          </p>
+          <ul class="proj-highlights" id="realman-details" hidden>
+            <li><strong>Embedded Hardware:</strong> Cascaded two MAX7219 8×8 LED matrix displays controlled by an Arduino UNO for synchronized dual-eye pattern output.</li>
+            <li><strong>Mechanical Mounting:</strong> Designed and assembled a custom 3D-printed curved bracket fitted to the RealMan robot head contour.</li>
+            <li><strong>Pixel Expression Prototype:</strong> Implemented basic animated eye expressions and state switches to explore visual feedback in human-robot interaction.</li>
           </ul>
         </div>
       </div>
@@ -894,6 +956,13 @@
     };
     document.getElementById('proj-toggle-btn').onclick = () => {
       const box = document.getElementById('proj-highlights');
+      box.hidden = !box.hidden;
+    };
+    document.getElementById('realman-title-btn').onclick = () => openLightbox('realman-robot.jpg');
+    document.getElementById('realman-robot-btn').onclick = () => openLightbox('realman-robot.jpg');
+    document.getElementById('realman-mount-btn').onclick = () => openLightbox('realman-mount.jpg');
+    document.getElementById('realman-toggle-btn').onclick = () => {
+      const box = document.getElementById('realman-details');
       box.hidden = !box.hidden;
     };
     lb.onclick = () => lb.classList.remove('on');
