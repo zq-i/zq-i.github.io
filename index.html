@@ -681,15 +681,15 @@
         >
         <div class="hero-links">
           | <a href="https://github.com/zq-i" target="_blank" rel="noopener">GitHub</a>
-          | <a href="https://x.com/D_i_d_e_l" target="_blank" rel="noopener">X</a>
+          | <a href="https://x.com/zachziqi" target="_blank" rel="noopener">X</a>
           | <a href="#news">News</a> |<br>
           | <a href="#projects">Projects</a>
           | <a href="#pictures">Pictures</a>
           | <a href="#contact-anchor" id="jump-contact">Contact</a> |
         </div>
-        <a class="x-follow" href="https://x.com/D_i_d_e_l" target="_blank" rel="noopener" translate="no">
+        <a class="x-follow" href="https://x.com/zachziqi" target="_blank" rel="noopener" translate="no">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          Follow @D_i_d_e_l
+          Follow @zachziqi
         </a>
       </div>
 
@@ -714,7 +714,7 @@
               <button type="submit">Unlock</button>
             </form>
             <div id="hint"></div>
-            <p class="unlock-note">To prevent web scrapers, please enter my name (Chinese or Pinyin) to unlock my Phone, WeChat, QQ, and Email.</p>
+            <p class="unlock-note">To prevent web scrapers, please enter my name (Chinese or Pinyin) to unlock my Email.</p>
           </div>
           <ul class="contact-result" id="unlocked" hidden></ul>
         </div>
@@ -727,7 +727,8 @@
     <section id="news">
       <h2 class="section-heading">News</h2>
       <ul class="news-list">
-        <li><span class="news-date">[12/2026]</span> Built <a href="#projects">Yuyuan Idle <span translate="no">「喻园闲置」</span></a>, a zero-dependency full-stack campus second-hand WeChat Mini-Program for HUST during a hackathon.</li>
+        <li><span class="news-date">[12/2026]</span> Built <a href="#warmpaw-project">WarmPaw <span translate="no">「暖爪」</span></a>, a full-stack Wuhan urban stray-animal mutual-aid &amp; companion web app with DeepSeek AI task breakdown and real-time WebSocket map arcs during the 2026 PieHackathon (Wepie · Wuhan).</li>
+        <li><span class="news-date">[12/2026]</span> Built <a href="#yuyuan-project">Yuyuan Idle <span translate="no">「喻园闲置」</span></a>, a zero-dependency full-stack campus second-hand WeChat Mini-Program for HUST during a hackathon.</li>
         <li><span class="news-date">[07–08/2026]</span> Worked in Prof. Xiangrui Zeng's research group (MSE, HUST) on human-robot interaction and built a <a href="#realman-project">dual-MAX7219 LED expression display prototype</a> for a RealMan robot.</li>
         <li><span class="news-date">[07/2026]</span> Launched this personal homepage and continuously updating it 🎉</li>
         <li><span class="news-date">[12/2025]</span> Passed the major-transfer exam and joined the School of Mechanical Science and Engineering (Industrial Engineering), HUST.</li>
@@ -741,7 +742,41 @@
     <!-- Projects -->
     <section id="projects">
       <h2 class="section-heading">Projects</h2>
-      <div class="proj-item">
+      <div class="proj-item" id="warmpaw-project">
+        <div class="proj-media-wrap">
+          <img
+            class="proj-media circle"
+            src="warmpaw-logo.svg"
+            data-raw="warmpaw-preview.png"
+            alt="WarmPaw Logo"
+          >
+        </div>
+        <div>
+          <a class="proj-title" href="https://github.com/zq-i/WarmPaw" target="_blank" rel="noopener">
+            WarmPaw <span translate="no">「暖爪」</span> — Wuhan Urban Stray-Animal Mutual-Aid &amp; Companion Platform
+          </a>
+          <div class="proj-meta"><strong>ZiQi Zhang</strong> (Solo Developer · Team LIE)</div>
+          <div class="proj-meta">2026 PieHackathon (Wepie · Wuhan) · Dec 2026</div>
+          <div class="proj-links">
+            <a href="https://github.com/zq-i/WarmPaw" target="_blank" rel="noopener">code</a> |
+            <a href="https://github.com/zq-i/WarmPaw/blob/main/docs/%E9%A1%B9%E7%9B%AE%E8%AF%B4%E6%98%8E%E6%96%87%E6%A1%A3.md" target="_blank" rel="noopener">docs</a> |
+            <a href="javascript:void(0)" id="warmpaw-preview-btn">UI preview</a> |
+            <a href="javascript:void(0)" id="warmpaw-map-btn">map view</a> |
+            <a href="javascript:void(0)" id="warmpaw-toggle-btn">highlights</a>
+          </div>
+          <p class="proj-desc">
+            <i>An urban animal scrapbook and multiplayer mutual-aid web app built for Wuhan college students and independent rescuers. Designed around the question "If I can't adopt you yet, how can I still say I love you?", WarmPaw breaks heavy solo rescue work into lightweight shared relays (split vet-transport legs, transparent micro-expense sharing with hospital receipts), pairs a dual-state Wuhan map with real-time WebSocket kindness arcs, and frames long-term companionship around helping each animal graduate to a permanent home.</i>
+          </p>
+          <ul class="proj-highlights" id="warmpaw-highlights" hidden>
+            <li><strong>Full-Stack Realtime Architecture:</strong> React 18 + TypeScript + Tailwind + Framer Motion frontend paired with Express 5, native Node <code>node:sqlite</code>, WebSocket multi-device sync, and a disk-cached Wuhan map tile proxy.</li>
+            <li><strong>DeepSeek AI &amp; Multi-Leg Relay:</strong> Natural-language rescue drafting via DeepSeek API (with deterministic offline fallback) that extracts only uncovered task gaps, backed by atomic 409 conflict checks so multiple helpers cleanly split multi-leg tasks.</li>
+            <li><strong>Family Lifecycle &amp; Privacy Isolation:</strong> Supports multi-pet litter profiles (<code>care → adopt → home</code>), per-member adoption inquiries strictly protected behind hashed publisher tokens (zero contact leakage on public APIs or WebSockets), and ±200m location fuzzing.</li>
+            <li><strong>Scrapbook Craft &amp; Verifiable Records:</strong> Features a 3D hardcover book-opening intro, bidirectional photo-to-map spotlighting, Canvas-exported PNG homecoming keepsakes &amp; volunteer practice certificates, and 12 automated integration tests.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="proj-item" id="yuyuan-project" style="margin-top:28px">
         <div class="proj-media-wrap">
           <img
             class="proj-media circle"
@@ -953,6 +988,12 @@
     document.querySelectorAll('.portrait, .proj-media').forEach(i => {
       i.onclick = () => openLightbox(i.dataset.raw);
     });
+    document.getElementById('warmpaw-preview-btn').onclick = () => openLightbox('warmpaw-preview.png');
+    document.getElementById('warmpaw-map-btn').onclick = () => openLightbox('warmpaw-map.png');
+    document.getElementById('warmpaw-toggle-btn').onclick = () => {
+      const box = document.getElementById('warmpaw-highlights');
+      box.hidden = !box.hidden;
+    };
     const uiRaw = 'https://raw.githubusercontent.com/zq-i/hust-secondhand/main/product/ui/02-ui-browse-search-detail.png';
     document.getElementById('ui-preview-btn').onclick = () => {
       lbi.onerror = () => { lbi.onerror = null; lbi.src = uiRaw; };
@@ -980,7 +1021,7 @@
     };
 
     // ---------- Contact Unlock (AES-GCM encrypted, anti-scraper) ----------
-    const BLOBS = [{"s":"xn6Wq0db7WewIjrng90oQQ==","i":"4eFU9ecDyFSm/MOi","d":"RHue29PYa6D82/GAZHo6mt5LZCOo+O0julVqx6teL+kYPbQd6xjSrQUXOFWxt3gKhF1mASo9ZzZwpjuh6CjU+lfz8SHszVQHp8MDFXRocGMsYdB08upgkZdCmOUmy2jyi4v7lM0EAi4/a9H1jvhFg+QaY93veIHSKpy8xGTu0Rrwjf/AV2NIbkau4+E/hKRN/ZFy0H6dfrzobQxicnHMY8rRSXnNwynDGXH1FmtoGmfIzBYiP/KhOHSmsj7b1paxYRyfQFSCa83A8T0YxAOefg6Qzhb5o33Qx8u9jLH9LDewTnsHvyZ3GuoCRBfcNgyE1Q=="},{"s":"gUTh+xdcIb8gC1usT8fO9g==","i":"OtU3N1J2N4JvPVqd","d":"Cn10AYESI13OfRfqFwOZINymuTSt7Mf6Yi109f/zLJNYNIR8rxbj1WKiwYIyvUu3POSZMLvwndEOMz9j8R1cq7kIewKi4ajecQiO1MbxIdSRN7ef40OByTSWClAqznQ+MCnyKDJoxrBgz8Y6Em2uTu4r/vPZchY700Oc4nfYhkYvO1u+wPKybLet8492K9rsVOgMXNXtCFwHtF1RLDDQ3bLQDyjei38Q74eqy3F4NHSiKpgTgRnEyQqnYAH44rp9hDoXeOJuNDqbaTC7+dKgxubIqkVH2YQN8k0fnSTM6nxR0duS5T4GpBw7k4heT8EVWg=="},{"s":"4CCshcKlK+00EPb8kKknIg==","i":"bNBllpfRsR1MpWva","d":"tplDxVneLlII1BXM7j5EbvsM91Q9YblEvSmJ/bMUhmNjbmBvSzxuOnUkHTv+zjID0ijAXEIXURpiirJ/4YBgo4A5vaqgGd6SsGESw9/MmhCcNVX1bgkencQx435bCPVNForl2A9cMck4wZD3ODOPgsSfm8CXekb0o8xshShJZQOxaqFXFDa3QR3llO7zCJ2ktnR3DqI3NnWNlkNZuk0OnZIGelR2Nj+FP6PioYv7GWhPmmtji9TsN8ObZzp2FEdLt2EsaAAShwz4M+0gguz3HHtCsKbMxb1MIvvQReDuHSWLfRDtEaGN+lH2epSTaBEKyQ=="}];
+    const BLOBS = [{"s":"gewOw3Kw2HXi5EgJ4hOUag==","i":"s5NLUPYjW1yYKkZn","d":"Mm/MjqNn9auJO/Os47WSVeEeD0ruh9RHlO5taDnWkQvNb/Be4m/ipteozcphLdHF6GTF2Wy/1VWtUvtoHp4FkEBXDVX1ejOMr0cWATDHRIljf/85PUWOjM2TzKzxyn2E"},{"s":"VYJnJzPCovnlLSnYfjpB7Q==","i":"Cwhc6alXpPDc0Kz7","d":"Fo/qHEL8mQlnQl65UDMlCPppTcA7oKspdkC5uv8pNnNgc0zLV1+02oSZZuVYZEHc8B9JFkYkjVEfj8T9DcI2clIB8a4RO5M8D3oK1cfQC2MiZppjcRKM0fceL+l917C/"},{"s":"42+ADHQET1w8devxeuUAGQ==","i":"G5Ed/br9i5x1rPXe","d":"MxtFQB4RBXUsrViVywjziKnB5WSrToGcqQWLnTFMmrs2K0kdkY6IG2ouF+V6gGyKW8USrfUYiR1zL4THGbvuqkBDnVU546O1hu11NeF9wvsvaRMDwJXqE5YkUpI6Yn0A"}];
     const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
     async function tryUnlock(name) {
       const n = name.toLowerCase().replace(/[\s·.\-_]/g, '');
