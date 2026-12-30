@@ -911,10 +911,10 @@
 
     <hr>
 
-    <!-- Footer & Busuanzi Visitor Counter -->
+    <!-- Footer & Vercount Visitor Counter -->
     <footer>
       <div class="visitor-stat">
-        Welcome! You are visitor #<b id="busuanzi_value_site_uv">—</b> · Total views: <span id="busuanzi_value_site_pv">—</span>
+        Welcome! You are visitor #<b id="vercount_value_site_uv">—</b> · Total views: <span id="vercount_value_site_pv">—</span>
       </div>
       <div>
         © 2026 ZiQi Zhang · Style inspired by <a href="https://jonbarron.info/" target="_blank" rel="noopener">Jon Barron</a> &amp; <a href="https://tairanhe.com/" target="_blank" rel="noopener">Tairan He</a>
@@ -1056,11 +1056,20 @@
       document.getElementById('locked').hidden = true;
     };
 
+    // ---------- Instant cached visitor count (avoids '—' flash while Vercount refreshes) ----------
+    try {
+      const cached = JSON.parse(localStorage.getItem('visitorCountData') || 'null');
+      if (cached) {
+        if (cached.site_uv != null) document.getElementById('vercount_value_site_uv').textContent = cached.site_uv;
+        if (cached.site_pv != null) document.getElementById('vercount_value_site_pv').textContent = cached.site_pv;
+      }
+    } catch (e) {}
+
     // ---------- Back to Top ----------
     const topBtn = document.getElementById('top-btn');
     window.addEventListener('scroll', () => topBtn.classList.toggle('show', window.scrollY > 300), { passive: true });
     topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
   </script>
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>
